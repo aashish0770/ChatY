@@ -18,10 +18,6 @@ app.use(clerkMiddleware());
 
 app.use(express.json());
 
-app.get("/", (req, res) => {
-  res.send("Hello, ChatY API is running!");
-});
-
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/chats", chatRoutes);
@@ -34,7 +30,7 @@ app.use(errorHandler);
 if (process.env.NODE_ENV === "production") {
   app.use(express.static(path.join(__dirname, "../../web/dist")));
 
-  app.get("/{*any}", (_, res) => {
+  app.get("/*", (_, res) => {
     res.sendFile(path.join(__dirname, "../../web/dist/index.html"));
   });
 }
